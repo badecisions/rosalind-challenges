@@ -1,18 +1,21 @@
-# Mendel's First Law - Bioinformatics Stronghold
+# Counting Point Mutations - Bioinformatics Stronghold
 
-# Given: Three positive integers k, m, and n, representing a population containing k+m+n organisms: 
-# k individuals are homozygous dominant for a factor, m are heterozygous, and n are homozygous recessive.
+# Given: Two DNA strings s and t of equal length (not exceeding 1 kbp).
+# Return: The Hamming distance dH(s,t).
 
-# Return: The probability that two randomly selected mating organisms will produce an individual possessing a dominant allele 
-# (and thus displaying the dominant phenotype). Assume that any two organisms can mate.
+# reading the input file
+with open('inputs/rosalind_hamm.txt', "r") as file:
+    data = file.readlines()    
 
-# opening the file and getting the values
-with open('inputs/rosalind_hamm.txt') as file:
-    all_values = file.read().split(sep=' ')
+# variables
+s = data[0]
+t = data[1]
+diff_count = 0
 
+# loop to compare
+for i in range(0, len(s)):
+    if s[i] != t[i]:
+        diff_count += 1
 
-# adding the value to variables
-k = all_values[0]
-m = all_values[1]
-n = all_values[2]
-
+# printing the difference
+print(diff_count)
