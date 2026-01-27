@@ -5,16 +5,26 @@
 
 # reading the input file
 with open('inputs/rosalind_hamm.txt', "r") as file:
-    data = file.readlines()    
+    s = file.readline().strip()
+    t = file.readline().strip()
 
 # variables
-s = data[0]
-t = data[1]
 diff_count = 0
 
 # loop to compare
 for i in range(0, len(s)):
     if s[i] != t[i]:
+        diff_count += 1
+
+# printing the difference
+print(diff_count)
+
+# redefining variables
+diff_count = 0
+
+# alternative way
+for nt_1, nt_2 in zip(s, t):
+    if nt_1 != nt_2:
         diff_count += 1
 
 # printing the difference
