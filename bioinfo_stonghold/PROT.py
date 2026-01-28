@@ -48,7 +48,7 @@ for i in range(0, len(s), 3):
 print(seq_aa)
 
 # 2. using Biopython
-# 2.1 transforming into a Seq object
+# 2.1 transforming s into a Seq object
 s_seq = Seq(s)
 
 # 2.2 translating until the stop codon
